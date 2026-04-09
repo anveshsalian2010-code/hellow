@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biopsychology — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e2a;
+    --surface: #1f2435;
+    --surface2: #262c3d;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8ecf5;
+    --text2: #9ba5c0;
+    --text3: #5c6480;
+    --accent: #7c8fff;
+    --accent2: #4ecca3;
+    --accent3: #ff7eb3;
+    --gold: #f0c060;
+    --coral: #ff8a70;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+  }
+
+  /* Sidebar */
+  #sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    height: 100vh;
+    position: fixed;
+    left: 0; top: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+  .sidebar-logo p {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+  }
+  .search-wrap {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--text3); }
+  .nav-section { padding: 12px 0; }
+  .nav-section-label {
+    padding: 6px 20px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text3);
+    font-weight: 500;
+  }
+  .nav-item {
+    padding: 9px 20px 9px 28px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active {
+    background: rgba(124,143,255,0.1);
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .nav-item .num {
+    font-size: 10px;
+    background: var(--surface);
+    color: var(--text3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    min-width: 22px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .nav-item.active .num { background: rgba(124,143,255,0.2); color: var(--accent); }
+  .progress-bar-wrap { padding: 16px 20px; border-top: 1px solid var(--border); }
+  .progress-label { font-size: 11px; color: var(--text3); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 4px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width 0.5s ease; }
+
+  /* Main content */
+  #main {
+    margin-left: 280px;
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    gap: 16px;
+  }
+  .topbar-left { font-size: 13px; color: var(--text3); }
+  .topbar-title { font-size: 14px; color: var(--text); font-weight: 500; }
+  .topbar-actions { display: flex; gap: 8px; }
+  .btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+  .btn:hover { background: var(--surface2); border-color: var(--border2); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #6a7ef0; border-color: #6a7ef0; }
+
+  /* Content area */
+  .content-area { padding: 48px 60px 80px; max-width: 900px; }
+  .unit-hero {
+    margin-bottom: 40px;
+    padding: 36px 40px;
+    background: var(--bg2);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .unit-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(124,143,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .unit-badge {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(124,143,255,0.15);
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .unit-hero h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .unit-hero p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 640px;
+  }
+  .unit-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .unit-meta span {
+    font-size: 12px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .unit-meta span b { color: var(--text2); }
+
+  /* Sections */
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .prose { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 16px; }
+  .prose strong { color: var(--text); font-weight: 500; }
+  .prose em { color: var(--accent2); font-style: italic; }
+
+  /* Cards */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--border2); background: var(--surface); transform: translateY(-2px); }
+  .card-icon { font-size: 22px; margin-bottom: 10px; }
+  .card h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* Highlighted boxes */
+  .highlight-box {
+    border-left: 3px solid var(--accent);
+    background: rgba(124,143,255,0.07);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+  .highlight-box.green { border-color: var(--accent2); background: rgba(78,204,163,0.07); }
+  .highlight-box.gold { border-color: var(--gold); background: rgba(240,192,96,0.07); }
+  .highlight-box.coral { border-color: var(--coral); background: rgba(255,138,112,0.07); }
+  .highlight-box.pink { border-color: var(--accent3); background: rgba(255,126,179,0.07); }
+  .highlight-box h5 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; margin-bottom: 8px; color: var(--accent); }
+  .highlight-box.green h5 { color: var(--accent2); }
+  .highlight-box.gold h5 { color: var(--gold); }
+  .highlight-box.coral h5 { color: var(--coral); }
+  .highlight-box.pink h5 { color: var(--accent3); }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  .data-table th {
+    background: var(--surface);
+    color: var(--text2);
+    font-weight: 500;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td { padding: 10px 14px; color: var(--text2); border-bottom: 1px solid var(--border); vertical-align: top; }
+  .data-table tr:hover td { background: var(--bg3); }
+  .data-table td:first-child { color: var(--text); font-weight: 500; }
+
+  /* Quiz */
+  .quiz-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .quiz-q { font-size: 15px; color: var(--text); margin-bottom: 16px; font-weight: 500; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .quiz-option {
+    padding: 11px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-option:hover { border-color: var(--accent); color: var(--text); }
+  .quiz-option.correct { background: rgba(78,204,163,0.15); border-color: var(--accent2); color: var(--accent2); }
+  .quiz-option.wrong { background: rgba(255,80,80,0.1); border-color: #ff5050; color: #ff8080; }
+  .quiz-feedback { font-size: 13px; color: var(--text3); margin-top: 10px; min-height: 20px; }
+
+  /* Brain diagram */
+  .brain-visual { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+  .lobe-card {
+    flex: 1;
+    min-width: 160px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lobe-card:hover { transform: translateY(-3px); }
+  .lobe-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .lobe-card p { font-size: 12px; line-height: 1.5; }
+  .lobe-frontal { background: rgba(124,143,255,0.08); border-color: rgba(124,143,255,0.3); }
+  .lobe-frontal h4 { color: var(--accent); }
+  .lobe-parietal { background: rgba(78,204,163,0.08); border-color: rgba(78,204,163,0.3); }
+  .lobe-parietal h4 { color: var(--accent2); }
+  .lobe-temporal { background: rgba(240,192,96,0.08); border-color: rgba(240,192,96,0.3); }
+  .lobe-temporal h4 { color: var(--gold); }
+  .lobe-occipital { background: rgba(255,138,112,0.08); border-color: rgba(255,138,112,0.3); }
+  .lobe-occipital h4 { color: var(--coral); }
+  .lobe-cerebellum { background: rgba(255,126,179,0.08); border-color: rgba(255,126,179,0.3); }
+  .lobe-cerebellum h4 { color: var(--accent3); }
+
+  /* Pathway diagram */
+  .pathway { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 16px 0; }
+  .pathway-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    font-weight: 500;
+  }
+  .pathway-arrow { color: var(--text3); font-size: 14px; }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+    margin: 2px;
+  }
+  .tag-blue { background: rgba(124,143,255,0.15); color: var(--accent); }
+  .tag-green { background: rgba(78,204,163,0.15); color: var(--accent2); }
+  .tag-gold { background: rgba(240,192,96,0.15); color: var(--gold); }
+  .tag-coral { background: rgba(255,138,112,0.15); color: var(--coral); }
+  .tag-pink { background: rgba(255,126,179,0.15); color: var(--accent3); }
+
+  /* Key term */
+  .key-terms { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .key-term { display: flex; gap: 14px; align-items: flex-start; }
+  .key-term-word {
+    min-width: 170px;
+    font-size: 13px;
+    color: var(--accent2);
+    font-weight: 500;
+    padding-top: 1px;
+  }
+  .key-term-def { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* Step list */
+  .step-list { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+  .step-item { display: flex; gap: 14px; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(124,143,255,0.15);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { padding-bottom: 20px; }
+  .step-body h5 { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .step-item:not(:last-child) .step-num-wrap { position: relative; }
+
+  /* Two col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Accordions */
+  .accordion { margin: 8px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .accordion-head {
+    padding: 14px 18px;
+    background: var(--bg2);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .accordion-head:hover { background: var(--surface); }
+  .accordion-chevron { transition: transform 0.25s; color: var(--text3); font-size: 12px; }
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: var(--bg3);
+  }
+  .accordion-body.open { max-height: 1200px; }
+  .accordion-body-inner { padding: 16px 18px; font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* Flashcard */
+  .flashcard-container { perspective: 1000px; margin: 20px 0; }
+  .flashcard {
+    width: 100%; height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .flashcard-back { transform: rotateY(180deg); }
+  .flashcard-face p { font-size: 15px; color: var(--text); line-height: 1.6; }
+  .flashcard-face small { font-size: 11px; color: var(--text3); margin-top: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .fc-controls { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+
+  /* Mobile toggle */
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text);
+  }
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    .menu-toggle { display: block; }
+    .content-area { padding: 48px 24px 60px; }
+    .topbar { padding: 16px 20px; }
+  }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* SVG brain diagram */
+  .brain-svg-wrap { margin: 20px 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+  .brain-svg-wrap svg { max-width: 100%; }
+
+  /* Neuron diagram colors */
+  .neuron-part { cursor: pointer; }
+  .neuron-part:hover { filter: brightness(1.2); }
+
+  /* Scroll fade */
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hidden { display: none !important; }
+
+  /* Completed badge */
+  .done-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(78,204,163,0.15);
+    color: var(--accent2);
+    font-size: 11px; border-radius: 99px; padding: 3px 10px; font-weight: 500;
+    margin-left: 8px;
+  }
+
+  /* Nav item completed */
+  .nav-item.done .num { background: rgba(78,204,163,0.2); color: var(--accent2); }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+  .tl-item { display: flex; gap: 16px; }
+  .tl-line { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 4px; }
+  .tl-line-seg { width: 2px; background: var(--border); flex: 1; min-height: 20px; margin: 4px 0; }
+  .tl-body { padding-bottom: 20px; }
+  .tl-body h5 { font-size: 13px; font-weight: 500; color: var(--text); }
+  .tl-body p { font-size: 13px; color: var(--text2); line-height: 1.6; margin-top: 2px; }
+  .tl-body .tl-date { font-size: 11px; color: var(--text3); margin-bottom: 2px; }
+
+  /* Sensory comparison */
+  .sense-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+  .sense-card {
+    flex: 1; min-width: 140px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    transition: all 0.2s;
+  }
+  .sense-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .sense-icon { font-size: 24px; margin-bottom: 8px; }
+  .sense-card h4 { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .sense-card p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* All units */
+  #unit-container { display: block; }
+
+  /* Header decorative dots */
+  .dots-deco { display: flex; gap: 5px; margin-bottom: 16px; }
+  .dots-deco span { width: 6px; height: 6px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- Sidebar -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>Biopsychology</h1>
+    <p>Complete Course · 16 Units</p>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search-input" placeholder="Search topics..." oninput="searchNav(this.value)">
+  </div>
+  <div class="nav-section" id="nav-list">
+    <div class="nav-section-label">Units</div>
+    <!-- Generated by JS -->
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main -->
+<main id="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-left">Biopsychology Course</div>
+      <div class="topbar-title" id="topbar-title">Select a unit to begin</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" onclick="prevUnit()">← Prev</button>
+      <button class="btn btn-primary" onclick="nextUnit()">Next →</button>
+    </div>
+  </div>
+
+  <div class="content-area fade-in" id="content-area">
+    <!-- Welcome screen -->
+    <div id="welcome-screen">
+      <div class="unit-hero">
+        <div class="dots-deco">
+          <span style="background:var(--accent)"></span>
+          <span style="background:var(--accent2)"></span>
+          <span style="background:var(--accent3)"></span>
+        </div>
+        <div class="unit-badge">Complete Biopsychology Course</div>
+        <h2>Welcome to Biopsychology</h2>
+        <p>A comprehensive, interactive course covering the biological foundations of psychology — from neurons to cognition, from genetics to emotion. Based on Pinel & Barnes, Kalat, and Guyton & Hall.</p>
+        <div class="unit-meta">
+          <span>📚 <b>3 Textbooks</b> synthesized</span>
+          <span>🧠 <b>16 Units</b> of content</span>
+          <span>❓ <b>Quiz questions</b> in each unit</span>
+          <span>🎯 <b>Key terms & flashcards</b> included</span>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card" onclick="loadUnit(0)">
+          <div class="card-icon">🌱</div>
+          <h4>Start from the beginning</h4>
+          <p>Begin with the roots and history of physiological psychology.</p>
+        </div>
+        <div class="card" onclick="loadUnit(7)">
+          <div class="card-icon">👁️</div>
+          <h4>Jump to Sensory Systems</h4>
+          <p>Explore vision, hearing, taste, smell, and the other senses.</p>
+        </div>
+        <div class="card" onclick="loadUnit(12)">
+          <div class="card-icon">💭</div>
+          <h4>Emotions & Stress</h4>
+          <p>Learn the physiology of emotion, fear, and the stress response.</p>
+        </div>
+        <div class="card" onclick="loadUnit(14)">
+          <div class="card-icon">💤</div>
+          <h4>Sleep & Waking</h4>
+          <p>Stages of sleep, disorders, and neural mechanisms.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit content injected here -->
+    <div id="unit-content" class="hidden"></div>
+  </div>
+</main>
+
+<script>
+const UNITS = [
+  {
+    id: 0,
+    title: "Roots of Physiological Psychology",
+    badge: "Unit 1",
+    color: "var(--accent)",
+    intro: "Physiological psychology—also called biopsychology or behavioral neuroscience—is the scientific study of the biology of behavior. It seeks to understand how the brain and nervous system produce thought, emotion, and action.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Historical Foundations</h3>
+        <p class="prose">The field emerged from the intersection of <strong>philosophy</strong>, <strong>physiology</strong>, and <strong>experimental psychology</strong>. Early thinkers debated whether the mind and body were separate (dualism) or unified (monism).</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-line"><div class="tl-dot"></div><div class="tl-line-seg"></div></div>
+            <div class="tl-body"><div class="tl-date">~400 BCE</div><h5>Hippocrates & the Brain</h5><p>Hippocrates proposed that the brain is the seat of intelligence, sensation, and emotion — not the heart as Aristotle believed.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-line-seg"></div></div>
+            <div class="tl-body"><div class="tl-date">1649</div><h5>Descartes & Dualism</h5><p>René Descartes proposed that the mind and body are distinct — the body operates as a machine, while the soul (mind) interacts with it through the pineal gland.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line"><div class="tl-dot" style="background:var(--gold)"></div><div class="tl-line-seg"></div></div>
+            <div class="tl-body"><div class="tl-date">1861</div><h5>Broca & Localization</h5><p>Paul Broca identified the first specific brain area (left frontal lobe) linked to language — now called Broca's area. This supported localization of function.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line"><div class="tl-dot" style="background:var(--coral)"></div><div class="tl-line-seg"></div></div>
+            <div class="tl-body"><div class="tl-date">1873</div><h5>Golgi Stain & Neurons</h5><p>Camillo Golgi developed a silver staining method to visualize individual nerve cells, laying the groundwork for the neuron doctrine.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line"><div class="tl-dot" style="background:var(--accent3)"></div></div>
+            <div class="tl-body"><div class="tl-date">1906</div><h5>Cajal & the Neuron Doctrine</h5><p>Santiago Ramón y Cajal confirmed that the nervous system is made of discrete individual cells (neurons), not a continuous net — establishing the foundation of modern neuroscience.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Key Conceptual Debates</h3>
+        <div class="two-col">
+          <div class="highlight-box"><h5>Monism</h5>Mind and body are one — mental events are brain events. Most modern neuroscience takes a monist view.</div>
+          <div class="highlight-box green"><h5>Dualism</h5>Mind and body are separate substances. Descartes: the mind is non-physical and interacts with the body.</div>
+          <div class="highlight-box gold"><h5>Localization</h5>Specific brain regions control specific functions (e.g., Broca's area for speech).</div>
+          <div class="highlight-box coral"><h5>Equipotentiality</h5>Lashley proposed that all cortical tissue contributes equally to complex functions — mass action principle.</div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Major Divisions of Biopsychology</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Physiological Psychology</span><span class="key-term-def">Studies neural mechanisms of behavior through direct manipulation of the brain, primarily in laboratory animals.</span></div>
+          <div class="key-term"><span class="key-term-word">Psychopharmacology</span><span class="key-term-def">Studies how drugs affect the nervous system and behavior; includes therapeutic and illicit substances.</span></div>
+          <div class="key-term"><span class="key-term-word">Neuropsychology</span><span class="key-term-def">Studies how brain damage (lesions, injuries, disease) affects human cognition, emotion, and behavior.</span></div>
+          <div class="key-term"><span class="key-term-word">Psychophysiology</span><span class="key-term-def">Measures peripheral physiological responses (heart rate, skin conductance, EEG) in humans during psychological states.</span></div>
+          <div class="key-term"><span class="key-term-word">Cognitive Neuroscience</span><span class="key-term-def">Uses neuroimaging (fMRI, PET) to study how the brain implements cognitive processes in humans.</span></div>
+          <div class="key-term"><span class="key-term-word">Comparative Psychology</span><span class="key-term-def">Studies and compares behavior across species to understand evolution of behavior and neural systems.</span></div>
+        </div>
+      </div>
+      ${makeQuiz(0)}
+    `
+  },
+  {
+    id: 1,
+    title: "Methods of Physiological Psychology",
+    badge: "Unit 2",
+    color: "var(--accent2)",
+    intro: "Biopsychologists use a wide array of methods to understand brain-behavior relationships — from lesion studies and electrical recording to brain imaging and optogenetics.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Research Methods Overview</h3>
+        <div class="card-grid">
+          <div class="card"><div class="card-icon">🔪</div><h4>Lesion Methods</h4><p>Damage to specific brain areas (surgical, electrolytic, or aspiration) reveals that region's function by observing behavioral deficits.</p></div>
+          <div class="card"><div class="card-icon">⚡</div><h4>Electrical Stimulation</h4><p>Electrodes deliver current to brain regions to activate (or inhibit via high-frequency stimulation) neural tissue. Used in surgery and research.</p></div>
+          <div class="card"><div class="card-icon">📡</div><h4>Electrophysiology</h4><p>Single-unit recording measures action potentials from individual neurons. EEG records gross electrical activity via scalp electrodes.</p></div>
+          <div class="card"><div class="card-icon">🧲</div><h4>Neuroimaging</h4><p>fMRI detects BOLD signal (blood-oxygen-level-dependent); PET uses radioactive tracers; CT and MRI reveal structure.</p></div>
+          <div class="card"><div class="card-icon">💊</div><h4>Pharmacological Methods</h4><p>Agonists mimic neurotransmitters; antagonists block them. Systemic or local injections reveal chemical-behavior relationships.</p></div>
+          <div class="card"><div class="card-icon">🧬</div><h4>Genetic Methods</h4><p>Gene knockout (remove gene), knockin (add gene), and transgenic animals reveal how genes influence brain and behavior.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Neuroimaging Techniques Compared</h3>
+        <table class="data-table">
+          <thead><tr><th>Method</th><th>What it measures</th><th>Spatial Res.</th><th>Temporal Res.</th><th>Invasive?</th></tr></thead>
+          <tbody>
+            <tr><td>fMRI</td><td>Blood oxygen level (BOLD signal)</td><td>~1-3 mm</td><td>1-2 s</td><td>No</td></tr>
+            <tr><td>PET</td><td>Radiotracer uptake (glucose, O₂)</td><td>~4-6 mm</td><td>30-90 s</td><td>No (injection)</td></tr>
+            <tr><td>EEG</td><td>Electrical activity at scalp</td><td>Low (cm)</td><td>Milliseconds</td><td>No</td></tr>
+            <tr><td>MEG</td><td>Magnetic fields from neurons</td><td>~5 mm</td><td>Milliseconds</td><td>No</td></tr>
+            <tr><td>CT</td><td>X-ray attenuation (structure)</td><td>~1 mm</td><td>N/A (static)</td><td>No</td></tr>
+            <tr><td>TMS</td><td>Disrupts cortical function (virtual lesion)</td><td>~1 cm</td><td>Milliseconds</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Staining & Microscopy</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Golgi Stain</span><span class="key-term-def">Silver chromate stains ~1% of neurons completely, revealing full cell morphology including dendrites.</span></div>
+          <div class="key-term"><span class="key-term-word">Nissl Stain</span><span class="key-term-def">Stains cell bodies (ribosomes); useful for counting neurons and identifying layers of cortex.</span></div>
+          <div class="key-term"><span class="key-term-word">Immunohistochemistry</span><span class="key-term-def">Antibodies label specific proteins (neurotransmitters, receptors) in brain tissue.</span></div>
+          <div class="key-term"><span class="key-term-word">In Situ Hybridization</span><span class="key-term-def">Labeled RNA probes detect specific gene expression in brain sections.</span></div>
+          <div class="key-term"><span class="key-term-word">Optogenetics</span><span class="key-term-def">Light-sensitive ion channels (opsins) inserted into specific neurons, allowing precise activation/inhibition with light.</span></div>
+        </div>
+      </div>
+      ${makeQuiz(1)}
+    `
+  },
+  {
+    id: 2,
+    title: "Neural Communication",
+    badge: "Unit 3",
+    color: "var(--gold)",
+    intro: "Neurons are the fundamental units of the nervous system. They communicate through electrical signals (action potentials) and chemical signals (neurotransmitters) at synapses.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">The Neuron</h3>
+        <p class="prose">A typical neuron has three structural zones: <strong>dendrites</strong> (receive input), <strong>cell body/soma</strong> (integrates signals), and <strong>axon</strong> (transmits output to next cell).</p>
+        <div class="brain-visual">
+          <div class="lobe-card lobe-frontal"><h4>Dendrites</h4><p>Branching processes that receive synaptic input. Covered in dendritic spines that increase surface area.</p></div>
+          <div class="lobe-card lobe-parietal"><h4>Soma (Cell Body)</h4><p>Contains nucleus and organelles. Integrates excitatory and inhibitory potentials. Site of protein synthesis.</p></div>
+          <div class="lobe-card lobe-temporal"><h4>Axon</h4><p>Long process conducting action potentials. Covered in myelin sheath (in myelinated fibers) with Nodes of Ranvier.</p></div>
+          <div class="lobe-card lobe-occipital"><h4>Axon Terminal / Bouton</h4><p>Synaptic knob at axon end. Contains synaptic vesicles loaded with neurotransmitter.</p></div>
+          <div class="lobe-card lobe-cerebellum"><h4>Synapse</h4><p>Junction between pre- and postsynaptic neuron. ~20–40 nm synaptic cleft separates membranes.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Resting & Action Potentials</h3>
+        <div class="highlight-box"><h5>Resting Membrane Potential</h5>At rest, the inside of a neuron is ~<strong>−70 mV</strong> relative to outside. This is maintained by the Na⁺/K⁺-ATPase pump (3 Na⁺ out, 2 K⁺ in) and selective ion permeability.</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-body"><h5>Depolarization</h5><p>A stimulus opens voltage-gated Na⁺ channels → Na⁺ rushes in → membrane potential rises rapidly from −70 mV toward +40 mV.</p></div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-body"><h5>Repolarization</h5><p>Na⁺ channels inactivate; voltage-gated K⁺ channels open → K⁺ rushes out → membrane potential returns to resting level.</p></div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-body"><h5>Hyperpolarization (AHP)</h5><p>K⁺ channels stay open briefly → membrane goes below −70 mV → absolute and relative refractory periods.</p></div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-body"><h5>Saltatory Conduction</h5><p>In myelinated axons, action potential jumps node to node (Nodes of Ranvier) — faster and more energy-efficient than continuous conduction.</p></div></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Synaptic Transmission</h3>
+        <div class="pathway">
+          <span class="pathway-step">Action potential arrives</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Ca²⁺ influx (VGCC)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Vesicle fusion (SNARE proteins)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">NT released into cleft</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">NT binds postsynaptic receptor</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">EPSP or IPSP generated</span>
+        </div>
+        <div class="highlight-box green"><h5>Termination of Signal</h5>Neurotransmitter action ends by: (1) <strong>Reuptake</strong> — transporter proteins pump NT back into presynaptic terminal; (2) <strong>Enzymatic degradation</strong> (e.g., acetylcholinesterase breaks down ACh); (3) <strong>Diffusion</strong> away from the cleft.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Major Neurotransmitters</h3>
+        <table class="data-table">
+          <thead><tr><th>Neurotransmitter</th><th>Type</th><th>Main Locations</th><th>Key Functions</th></tr></thead>
+          <tbody>
+            <tr><td>Glutamate</td><td>Amino acid (excitatory)</td><td>Throughout CNS</td><td>Learning, memory, synaptic plasticity (LTP)</td></tr>
+            <tr><td>GABA</td><td>Amino acid (inhibitory)</td><td>Throughout CNS</td><td>Reduces neural excitability; anti-anxiety</td></tr>
+            <tr><td>Acetylcholine (ACh)</td><td>Amine</td><td>NMJ, basal forebrain, brainstem</td><td>Muscle activation, memory, REM sleep</td></tr>
+            <tr><td>Dopamine (DA)</td><td>Catecholamine</td><td>Substantia nigra, VTA</td><td>Reward, motivation, movement</td></tr>
+            <tr><td>Serotonin (5-HT)</td><td>Indolamine</td><td>Raphe nuclei</td><td>Mood, sleep, appetite, pain</td></tr>
+            <tr><td>Norepinephrine (NE)</td><td>Catecholamine</td><td>Locus coeruleus</td><td>Attention, arousal, fight-or-flight</td></tr>
+            <tr><td>Endorphins</td><td>Neuropeptide</td><td>Throughout CNS</td><td>Pain modulation, reward, stress</td></tr>
+          </tbody>
+        </table>
+      </div>
+      ${makeQuiz(2)}
+    `
+  },
+  {
+    id: 3,
+    title: "Human Nervous System: Structure & Function",
+    badge: "Unit 4",
+    color: "var(--accent2)",
+    intro: "The human nervous system is divided into the central nervous system (CNS: brain and spinal cord) and the peripheral nervous system (PNS). Each division has distinct structural and functional properties.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Organization of the Nervous System</h3>
+        <div class="highlight-box"><h5>Central Nervous System (CNS)</h5>Brain + Spinal Cord. Protected by the skull and vertebral column; encased in three meningeal layers (dura mater, arachnoid mater, pia mater); bathed in cerebrospinal fluid (CSF).</div>
+        <div class="highlight-box green"><h5>Peripheral Nervous System (PNS)</h5>All neural tissue outside CNS. Divided into somatic (voluntary) and autonomic (involuntary) divisions. Autonomic further splits into sympathetic and parasympathetic.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Autonomic Nervous System</h3>
+        <div class="two-col">
+          <div class="highlight-box coral"><h5>Sympathetic Division</h5>"Fight or Flight": Increases heart rate, dilates pupils, inhibits digestion, releases epinephrine from adrenal medulla. Preganglionic neurons in thoracolumbar spinal cord.</div>
+          <div class="highlight-box"><h5>Parasympathetic Division</h5>"Rest and Digest": Decreases heart rate, constricts pupils, promotes digestion, conserves energy. Preganglionic neurons in brainstem + sacral spinal cord (craniosacral).</div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Spinal Cord</h3>
+        <p class="prose">The spinal cord runs through the vertebral canal. In cross-section it shows a butterfly-shaped gray matter (neuronal cell bodies) surrounded by white matter (myelinated axon tracts).</p>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Dorsal Horn</span><span class="key-term-def">Receives sensory input from the body; contains interneurons that relay pain, temperature, touch.</span></div>
+          <div class="key-term"><span class="key-term-word">Ventral Horn</span><span class="key-term-def">Contains motor neurons (alpha and gamma) that control skeletal muscle via ventral roots.</span></div>
+          <div class="key-term"><span class="key-term-word">Ascending Tracts</span><span class="key-term-def">Carry sensory information upward to the brain (e.g., spinothalamic tract for pain/temp; dorsal columns for touch/proprioception).</span></div>
+          <div class="key-term"><span class="key-term-word">Descending Tracts</span><span class="key-term-def">Carry motor commands from brain downward (e.g., corticospinal/pyramidal tract for voluntary movement).</span></div>
+          <div class="key-term"><span class="key-term-word">Reflex Arc</span><span class="key-term-def">Sensory neuron → interneuron → motor neuron → effector. Allows rapid, automatic responses without cortical involvement.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Brainstem & Diencephalon</h3>
+        <div class="card-grid">
+          <div class="card"><div class="card-icon">🧠</div><h4>Medulla Oblongata</h4><p>Controls vital autonomic functions: respiration, heart rate, blood pressure, vomiting, swallowing. Contains crossing of the pyramidal tracts (pyramidal decussation).</p></div>
+          <div class="card"><div class="card-icon">🌉</div><h4>Pons</h4><p>Relay between cerebellum and cortex; contains respiratory control centers; origin of cranial nerves V–VIII. Connected to cerebellum via middle cerebellar peduncles.</p></div>
+          <div class="card"><div class="card-icon">👁️</div><h4>Midbrain (Mesencephalon)</h4><p>Superior colliculi: visual reflexes. Inferior colliculi: auditory reflexes. Substantia nigra and VTA (dopamine pathways). Cerebral aqueduct connects ventricles.</p></div>
+          <div class="card"><div class="card-icon">🔁</div><h4>Thalamus</h4><p>The "gateway to the cortex" — relay station for all sensory information except olfaction. Contains specific nuclei (VPL for somatosensory, LGN for vision, MGN for audition).</p></div>
+          <div class="card"><div class="card-icon">⚖️</div><h4>Hypothalamus</h4><p>Master regulator: hunger, thirst, temperature, circadian rhythms, sexual behavior. Controls pituitary gland via portal blood vessels and axonal projections.</p></div>
+          <div class="card"><div class="card-icon">🧬</div><h4>Reticular Formation</h4><p>Diffuse network in brainstem; controls arousal, attention, and sleep-wake cycles (ascending reticular activating system — ARAS).</p></div>
+        </div>
+      </div>
+      ${makeQuiz(3)}
+    `
+  },
+  {
+    id: 4,
+    title: "The Brain: Lobes & Their Functions",
+    badge: "Unit 5",
+    color: "var(--accent3)",
+    intro: "The cerebral cortex is divided into four main lobes — frontal, parietal, temporal, and occipital — each with specialized but interconnected functions.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Cerebral Cortex Overview</h3>
+        <p class="prose">The cerebral cortex is the outermost layer of the brain (~2–4 mm thick), highly folded into gyri (ridges) and sulci (grooves). It contains ~16 billion neurons. The cortex is divided into two hemispheres connected by the <strong>corpus callosum</strong>.</p>
+        <div class="brain-visual">
+          <div class="lobe-card lobe-frontal"><h4>Frontal Lobe</h4><p>Motor control, executive function, decision making, language production (Broca's area), personality, working memory. Primary motor cortex in precentral gyrus.</p></div>
+          <div class="lobe-card lobe-parietal"><h4>Parietal Lobe</h4><p>Somatosensory processing, spatial attention, visuospatial integration. Primary somatosensory cortex in postcentral gyrus. Angular gyrus for reading/arithmetic.</p></div>
+          <div class="lobe-card lobe-temporal"><h4>Temporal Lobe</h4><p>Auditory processing, language comprehension (Wernicke's area), object recognition, memory (hippocampus). Fusiform face area (FFA) for face recognition.</p></div>
+          <div class="lobe-card lobe-occipital"><h4>Occipital Lobe</h4><p>Primary visual cortex (V1) at calcarine sulcus. Higher visual areas (V2–V5): color, motion, depth. Damage → cortical blindness or specific visual deficits.</p></div>
+          <div class="lobe-card lobe-cerebellum"><h4>Cerebellum</h4><p>Coordination, balance, motor learning, timing, and error correction. Contains more neurons than rest of brain combined. Purkinje cells are the output neurons.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">The Frontal Lobe in Detail</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Primary Motor Cortex</span><span class="key-term-def">Precentral gyrus. Controls voluntary movement. Organized as a motor homunculus — hands and face have disproportionately large representation.</span></div>
+          <div class="key-term"><span class="key-term-word">Premotor Cortex</span><span class="key-term-def">Plans and prepares movements; contains mirror neurons (fire during both action observation and execution).</span></div>
+          <div class="key-term"><span class="key-term-word">Prefrontal Cortex (PFC)</span><span class="key-term-def">Executive functions: working memory, inhibitory control, planning, decision making, social cognition. Damaged in schizophrenia and ADHD.</span></div>
+          <div class="key-term"><span class="key-term-word">Broca's Area (BA 44/45)</span><span class="key-term-def">Left inferior frontal gyrus. Critical for speech production and grammatical processing. Damage → Broca's (expressive) aphasia — effortful, non-fluent speech.</span></div>
+          <div class="key-term"><span class="key-term-word">Anterior Cingulate Cortex</span><span class="key-term-def">Error detection, conflict monitoring, pain processing, and emotional regulation.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Language Areas</h3>
+        <div class="highlight-box"><h5>Wernicke's Area (Temporal)</h5>Left superior temporal gyrus. Comprehension of spoken and written language. Damage → Wernicke's aphasia: fluent but meaningless speech (word salad), poor comprehension.</div>
+        <div class="highlight-box green"><h5>Arcuate Fasciculus</h5>White matter tract connecting Wernicke's and Broca's areas. Damage → Conduction aphasia: good comprehension, non-fluent production, cannot repeat words.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Cortical Areas Reference</h3>
+        <table class="data-table">
+          <thead><tr><th>Brodmann Area</th><th>Location</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td>BA 4</td><td>Precentral gyrus</td><td>Primary motor cortex</td></tr>
+            <tr><td>BA 17</td><td>Calcarine sulcus (occipital)</td><td>Primary visual cortex (V1)</td></tr>
+            <tr><td>BA 41/42</td><td>Superior temporal gyrus</td><td>Primary auditory cortex</td></tr>
+            <tr><td>BA 3,1,2</td><td>Postcentral gyrus</td><td>Primary somatosensory cortex</td></tr>
+            <tr><td>BA 44/45</td><td>Inferior frontal gyrus</td><td>Broca's area (language production)</td></tr>
+            <tr><td>BA 22</td><td>Superior temporal gyrus</td><td>Wernicke's area (language comprehension)</td></tr>
+            <tr><td>BA 9/46</td><td>Dorsolateral PFC</td><td>Working memory, executive function</td></tr>
+          </tbody>
+        </table>
+      </div>
+      ${makeQuiz(4)}
+    `
+  },
+  {
+    id: 5,
+    title: "Receptors, Effectors & Adjustment Mechanisms",
+    badge: "Unit 6",
+    color: "var(--coral)",
+    intro: "Receptors detect stimuli, while effectors produce responses. Together with the nervous and endocrine systems, they maintain homeostasis — the body's internal balance.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Sensory Receptors</h3>
+        <p class="prose">Receptors are specialized cells or endings that convert stimuli (physical or chemical energy) into graded electrical potentials (receptor potentials), which may trigger action potentials.</p>
+        <table class="data-table">
+          <thead><tr><th>Receptor Type</th><th>Stimulus</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Mechanoreceptors</td><td>Mechanical deformation</td><td>Pacinian corpuscle (vibration), Meissner's (light touch), hair cells (sound)</td></tr>
+            <tr><td>Thermoreceptors</td><td>Temperature change</td><td>Cold receptors (A-delta), warm receptors (C fibers)</td></tr>
+            <tr><td>Nociceptors</td><td>Tissue damage / pain</td><td>Free nerve endings; A-delta (sharp pain), C (dull, burning pain)</td></tr>
+            <tr><td>Photoreceptors</td><td>Light (photons)</td><td>Rods (dim light), Cones (color, bright light)</td></tr>
+            <tr><td>Chemoreceptors</td><td>Chemical molecules</td><td>Taste buds, olfactory receptor neurons, carotid body (O₂/CO₂)</td></tr>
+            <tr><td>Proprioceptors</td><td>Body position/movement</td><td>Muscle spindles, Golgi tendon organs, joint receptors</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Receptor Adaptation</h3>
+        <div class="two-col">
+          <div class="highlight-box"><h5>Phasic (Rapidly Adapting)</h5>Respond to changes and movement; stop firing with sustained stimulation. Examples: Meissner's corpuscles, Pacinian corpuscles (detect change, not constant pressure).</div>
+          <div class="highlight-box green"><h5>Tonic (Slowly Adapting)</h5>Continue firing as long as stimulus persists. Examples: Merkel's discs, Ruffini endings, pain receptors (useful for sustained monitoring).</div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Effectors</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Skeletal Muscle</span><span class="key-term-def">Voluntary movement via alpha motor neurons at the neuromuscular junction. Contraction uses ACh → nicotinic receptors → end-plate potential.</span></div>
+          <div class="key-term"><span class="key-term-word">Smooth Muscle</span><span class="key-term-def">Involuntary: gut, blood vessels, airways, pupils. Innervated by ANS (NE/ACh). Slow, sustained contractions.</span></div>
+          <div class="key-term"><span class="key-term-word">Cardiac Muscle</span><span class="key-term-def">Intrinsic pacemaker activity (SA node). ANS modulates rate but does not initiate contraction. Gap junctions allow synchronized contraction.</span></div>
+          <div class="key-term"><span class="key-term-word">Glands</span><span class="key-term-def">Exocrine (sweat, saliva) and endocrine (hormones). Parasympathetic increases secretion; sympathetic generally reduces (except sweat).</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Homeostatic Control Systems</h3>
+        <div class="highlight-box gold"><h5>Negative Feedback</h5>The most common control mechanism. Output of a system feeds back to reduce the stimulus — maintains stable set points. Example: Body temperature regulation — rising temperature triggers sweating and vasodilation, which cool the body.</div>
+        <div class="highlight-box pink"><h5>Positive Feedback</h5>Output amplifies the stimulus, driving the system further in the same direction. Used for events that must go to completion: childbirth (oxytocin), blood clotting, action potential generation (Na⁺ influx).</div>
+      </div>
+      ${makeQuiz(5)}
+    `
+  },
+  {
+    id: 6,
+    title: "Sensory Processing: Vision, Audition & More",
+    badge: "Unit 7",
+    color: "var(--accent)",
+    intro: "Sensory systems transduce environmental stimuli into neural signals. Each modality has specialized receptors, dedicated pathways, and cortical regions for processing.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Vision</h3>
+        <div class="pathway">
+          <span class="pathway-step">Light enters eye</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Focused on retina by lens</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Rods/Cones transduce</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Bipolar → Ganglion cells</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Optic nerve → Optic chiasm</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">LGN (thalamus)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">V1 (occipital cortex)</span>
+        </div>
+        <div class="two-col">
+          <div class="highlight-box"><h5>Ventral Stream ("What")</h5>V1 → V2 → V4 → IT cortex. Processes object identity, color, form. Damage → agnosia (cannot recognize objects).</div>
+          <div class="highlight-box green"><h5>Dorsal Stream ("Where/How")</h5>V1 → V2 → MT/V5 → parietal cortex. Processes spatial location and motion. Damage → optic ataxia (cannot guide reaching).</div>
+        </div>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Rods</span><span class="key-term-def">~120 million; in peripheral retina; sensitive to dim light; no color discrimination. Use rhodopsin pigment.</span></div>
+          <div class="key-term"><span class="key-term-word">Cones</span><span class="key-term-def">~6 million; concentrated in fovea; three types (S, M, L) for color vision. Best in bright light.</span></div>
+          <div class="key-term"><span class="key-term-word">Receptive Field</span><span class="key-term-def">Region of visual field that activates a neuron. Retinal ganglion cells have center-surround receptive fields (on-center/off-surround or vice versa).</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Audition (Hearing)</h3>
+        <div class="pathway">
+          <span class="pathway-step">Sound waves → Pinna</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Tympanic membrane vibrates</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Ossicles (malleus, incus, stapes)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Oval window → Cochlea</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Basilar membrane / Hair cells</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Auditory nerve (CN VIII)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Cochlear nuclei → IC → MGN → A1</span>
+        </div>
+        <div class="highlight-box gold"><h5>Tonotopic Organization</h5>The basilar membrane is tuned to different frequencies — high frequencies at the base (near oval window), low frequencies at the apex. This tonotopic map is preserved throughout the auditory pathway up to primary auditory cortex (A1).</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Gustation (Taste)</h3>
+        <p class="prose">Taste buds (~10,000) on the tongue's papillae contain chemoreceptor cells responsive to five basic tastes: <span class="tag tag-coral">Sweet</span> <span class="tag tag-blue">Sour</span> <span class="tag tag-gold">Salty</span> <span class="tag tag-green">Bitter</span> <span class="tag tag-pink">Umami (savory)</span></p>
+        <div class="pathway">
+          <span class="pathway-step">Chemical → taste receptor cells</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">CN VII, IX, X</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Nucleus solitarius (NTS)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">VPM thalamus</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Insular cortex</span>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Olfaction (Smell)</h3>
+        <p class="prose">The olfactory system is unique — it is the only sensory system that bypasses the thalamus and projects directly to cortex (olfactory cortex/amygdala/hippocampus), explaining the strong link between smell and memory/emotion.</p>
+        <div class="pathway">
+          <span class="pathway-step">Odorant molecules</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Olfactory receptor neurons (ORNs)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Olfactory bulb glomeruli</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Olfactory cortex (piriform)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Amygdala / Hippocampus</span>
+        </div>
+        <div class="highlight-box"><h5>Receptor Diversity</h5>Humans have ~350 functional olfactory receptor genes (mice have ~1,000). Each ORN expresses only one type; each glomerulus receives input from one receptor type. The combinatorial code of activated receptors = unique smell perception.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Somatosenses, Vestibular & Kinesthetic Systems</h3>
+        <div class="sense-row">
+          <div class="sense-card"><div class="sense-icon">🤚</div><h4>Somatosensory</h4><p>Touch, pressure, pain, temperature from skin and deep tissues. Dorsal columns (touch) and spinothalamic tract (pain/temp) → VPL thalamus → S1 cortex.</p></div>
+          <div class="sense-card"><div class="sense-icon">⚖️</div><h4>Vestibular System</h4><p>Semicircular canals (rotational movement) and otolith organs (utricle/saccule) detect linear acceleration and gravity. Projects to vestibular nuclei, cerebellum, thalamus, and cortex for balance and gaze stabilization.</p></div>
+          <div class="sense-card"><div class="sense-icon">🤸</div><h4>Kinesthetic System</h4><p>Proprioception — sense of limb position and movement. Muscle spindles (stretch), Golgi tendon organs (tension), joint receptors → dorsal columns → thalamus → S1, cerebellum, and motor cortex for movement control.</p></div>
+        </div>
+      </div>
+      ${makeQuiz(6)}
+    `
+  },
+  {
+    id: 7,
+    title: "The Endocrine System",
+    badge: "Unit 8",
+    color: "var(--accent2)",
+    intro: "The endocrine system uses hormones — chemical messengers released into the bloodstream — to regulate growth, metabolism, reproduction, stress responses, and behavior.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Hormones & Their Action</h3>
+        <p class="prose">Hormones are chemical messengers secreted by endocrine glands into the blood. They act on target cells expressing specific receptors. Effects are slower but more widespread than neural signaling.</p>
+        <div class="two-col">
+          <div class="highlight-box"><h5>Steroid Hormones</h5>Lipid-soluble; cross cell membrane; bind intracellular receptors; receptor-hormone complex acts as transcription factor. Examples: cortisol, estrogen, testosterone, aldosterone.</div>
+          <div class="highlight-box green"><h5>Peptide/Amine Hormones</h5>Water-soluble; cannot cross membrane; bind surface receptors; act via second messengers (cAMP, IP3). Examples: insulin, oxytocin, TSH, epinephrine.</div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Major Endocrine Glands</h3>
+        <table class="data-table">
+          <thead><tr><th>Gland</th><th>Key Hormones</th><th>Functions</th></tr></thead>
+          <tbody>
+            <tr><td>Hypothalamus</td><td>CRH, TRH, GnRH, Oxytocin, ADH</td><td>Controls pituitary; regulates autonomic function, temperature, hunger, thirst, circadian rhythms</td></tr>
+            <tr><td>Anterior Pituitary</td><td>ACTH, TSH, FSH, LH, GH, Prolactin</td><td>Master gland — regulates other endocrine glands; growth, reproduction</td></tr>
+            <tr><td>Posterior Pituitary</td><td>ADH (Vasopressin), Oxytocin</td><td>Water reabsorption (ADH); uterine contraction, bonding, milk ejection (oxytocin)</td></tr>
+            <tr><td>Thyroid</td><td>T3, T4, Calcitonin</td><td>Metabolic rate, growth, development; calcium regulation</td></tr>
+            <tr><td>Adrenal Cortex</td><td>Cortisol, Aldosterone, DHEA</td><td>Stress response, Na⁺ balance, immune suppression, sex hormone precursor</td></tr>
+            <tr><td>Adrenal Medulla</td><td>Epinephrine, Norepinephrine</td><td>Acute stress response (fight-or-flight); increase HR, BP, blood glucose</td></tr>
+            <tr><td>Gonads</td><td>Estrogen, Progesterone, Testosterone</td><td>Sexual development, reproduction, secondary sex characteristics, behavior</td></tr>
+            <tr><td>Pancreas</td><td>Insulin, Glucagon</td><td>Blood glucose homeostasis; insulin lowers glucose; glucagon raises it</td></tr>
+            <tr><td>Pineal Gland</td><td>Melatonin</td><td>Circadian rhythms, sleep onset; secretion increases in darkness</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Hypothalamic-Pituitary Axes</h3>
+        <div class="pathway">
+          <span class="pathway-step">Hypothalamus releases CRH</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Anterior Pituitary releases ACTH</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Adrenal Cortex releases Cortisol</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Negative feedback to hypothalamus & pituitary</span>
+        </div>
+        <div class="highlight-box gold"><h5>HPA Axis (Stress Response)</h5>The hypothalamic-pituitary-adrenal axis is the central hormonal stress response system. Chronic activation leads to immune suppression, hippocampal damage, and metabolic disorders.</div>
+      </div>
+      ${makeQuiz(7)}
+    `
+  },
+  {
+    id: 8,
+    title: "Genetics & Behavior",
+    badge: "Unit 9",
+    color: "var(--gold)",
+    intro: "Genetics studies how inherited information influences biological structures and behavior. Behavioral genetics examines the relative contributions of genes and environment to individual differences.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Fundamentals of Genetics</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Gene</span><span class="key-term-def">A segment of DNA that codes for a specific protein. Humans have ~20,000–25,000 genes distributed across 23 pairs of chromosomes.</span></div>
+          <div class="key-term"><span class="key-term-word">Allele</span><span class="key-term-def">Alternative forms of a gene at a given locus. A dominant allele masks the expression of a recessive allele.</span></div>
+          <div class="key-term"><span class="key-term-word">Genotype vs Phenotype</span><span class="key-term-def">Genotype = the genetic code; Phenotype = the expressed trait (behavior, anatomy) resulting from gene-environment interaction.</span></div>
+          <div class="key-term"><span class="key-term-word">Heritability (h²)</span><span class="key-term-def">Proportion of phenotypic variance in a population attributable to genetic variance. Does not tell us about individuals, only populations.</span></div>
+          <div class="key-term"><span class="key-term-word">Polygenic Traits</span><span class="key-term-def">Most behavioral traits (intelligence, personality, mental illness risk) are influenced by many genes of small effect — not single genes.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Methods in Behavioral Genetics</h3>
+        <div class="card-grid">
+          <div class="card"><div class="card-icon">👯</div><h4>Twin Studies</h4><p>Compare concordance rates between identical (MZ, ~100% shared genes) and fraternal (DZ, ~50% shared) twins. If MZ > DZ concordance, suggests genetic contribution.</p></div>
+          <div class="card"><div class="card-icon">👪</div><h4>Adoption Studies</h4><p>Compare adopted children to biological vs adoptive parents. Similarity to biological parents suggests genetic influence; to adoptive parents suggests environment.</p></div>
+          <div class="card"><div class="card-icon">🔬</div><h4>GWAS</h4><p>Genome-Wide Association Studies scan thousands of genetic variants across many individuals to find SNPs associated with traits or disorders.</p></div>
+          <div class="card"><div class="card-icon">🐭</div><h4>Knockout/Knockin</h4><p>Targeted deletion or insertion of specific genes in model organisms to observe behavioral consequences. Reveals gene function.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Epigenetics</h3>
+        <div class="highlight-box"><h5>Epigenetic Mechanisms</h5>Changes in gene expression without altering the DNA sequence. Mechanisms include: <strong>DNA methylation</strong> (typically silences genes), <strong>histone modification</strong> (acetylation → active; methylation → variable), and <strong>non-coding RNA</strong>.</div>
+        <div class="highlight-box green"><h5>Environmental Influence</h5>Early life stress, nutrition, toxin exposure, and social experience can alter epigenetic marks — sometimes across generations (transgenerational epigenetics). This bridges genetics and environment.</div>
+      </div>
+      ${makeQuiz(8)}
+    `
+  },
+  {
+    id: 9,
+    title: "Physiology of Motivation: Hunger, Thirst & Sex",
+    badge: "Unit 10",
+    color: "var(--coral)",
+    intro: "Motivated behaviors — hunger, thirst, and sexual behavior — are driven by homeostatic imbalances and regulated by a complex interplay of hormones, neural circuits, and learning.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Hunger & Eating</h3>
+        <p class="prose">The hypothalamus is central to feeding regulation. The <strong>lateral hypothalamus</strong> (LH) was historically the "hunger center" (lesions → starvation); the <strong>ventromedial hypothalamus</strong> (VMH) was the "satiety center" (lesions → obesity). More nuanced circuits are now understood.</p>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Leptin</span><span class="key-term-def">Hormone from adipose tissue; signals fat stores to hypothalamus. High leptin → reduced appetite via inhibition of AgRP/NPY neurons in arcuate nucleus.</span></div>
+          <div class="key-term"><span class="key-term-word">Ghrelin</span><span class="key-term-def">"Hunger hormone" from stomach; rises before meals; activates AgRP neurons; increases appetite and fat storage.</span></div>
+          <div class="key-term"><span class="key-term-word">Insulin</span><span class="key-term-def">Secreted by pancreas after meals; acts on hypothalamus to reduce appetite; also facilitates glucose uptake into cells.</span></div>
+          <div class="key-term"><span class="key-term-word">AgRP/NPY Neurons</span><span class="key-term-def">Arcuate nucleus neurons that stimulate feeding. Activated by ghrelin; inhibited by leptin and insulin. Their activation drives intense hunger.</span></div>
+          <div class="key-term"><span class="key-term-word">POMC/CART Neurons</span><span class="key-term-def">Arcuate nucleus neurons that suppress feeding. Release α-MSH which activates MC4R to reduce appetite. Activated by leptin.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Thirst</h3>
+        <div class="two-col">
+          <div class="highlight-box"><h5>Osmotic Thirst</h5>Caused by increased blood osmolarity (solute concentration). Detected by osmoreceptors in the subfornical organ (SFO) and hypothalamus → triggers drinking and ADH release (water retention).</div>
+          <div class="highlight-box green"><h5>Hypovolemic Thirst</h5>Caused by decreased blood volume (hemorrhage, sweating). Detected via low pressure in atria/baroreceptors → renin-angiotensin-aldosterone system (RAAS) → angiotensin II stimulates drinking and sodium appetite.</div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Sexual Behavior</h3>
+        <div class="highlight-box gold"><h5>Hormonal Basis</h5>Sex hormones (androgens, estrogens) both organize (during development) and activate (in adulthood) sexual behavior. Testosterone → male-typical behavior; Estrogen + Progesterone → female-typical behavior. Gonadectomy reduces; hormone replacement restores behavior.</div>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Sexual Differentiation</span><span class="key-term-def">During development, testosterone (from testes) masculinizes the brain. In its absence, the default pattern is female. Key period: fetal development and postnatal period in rodents.</span></div>
+          <div class="key-term"><span class="key-term-word">SDN-POA</span><span class="key-term-def">Sexually dimorphic nucleus of the preoptic area — larger in males; critical for male sexual behavior in animals. Human analog: INAH-3 (studied by LeVay).</span></div>
+          <div class="key-term"><span class="key-term-word">Pheromones</span><span class="key-term-def">Chemical signals that affect behavior/physiology in conspecifics. Detected by vomeronasal organ (VNO) in many animals; evidence for functional pheromones in humans is debated.</span></div>
+        </div>
+      </div>
+      ${makeQuiz(9)}
+    `
+  },
+  {
+    id: 10,
+    title: "Physiology of Emotion & Stress",
+    badge: "Unit 11",
+    color: "var(--accent3)",
+    intro: "Emotions involve subjective experience, physiological arousal, and behavioral expression. The limbic system and autonomic nervous system orchestrate emotional responses, while the stress system mobilizes the body for threat.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Theories of Emotion</h3>
+        <div class="card-grid">
+          <div class="card"><h4>James-Lange Theory</h4><p>We feel emotions BECAUSE we perceive our physiological reactions. "We are afraid because we tremble." Body first, feeling second.</p></div>
+          <div class="card"><h4>Cannon-Bard Theory</h4><p>Physiological arousal and emotional experience occur simultaneously and independently — the thalamus sends signals to both cortex (experience) and body (response) at the same time.</p></div>
+          <div class="card"><h4>Schachter-Singer (Two-Factor)</h4><p>Emotion = physiological arousal + cognitive label. The same arousal can produce different emotions depending on situational interpretation.</p></div>
+          <div class="card"><h4>Appraisal Theories</h4><p>Cognitive evaluation (appraisal) of a situation determines the emotional response. Lazarus: primary appraisal (threat?) and secondary appraisal (can I cope?).</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">The Limbic System & Fear</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Amygdala</span><span class="key-term-def">Central to fear conditioning, threat detection, and emotional memory. Damage (Urbach-Wiethe disease) → loss of fear responses. Basolateral amygdala (BLA) → CeA → output to hypothalamus/brainstem.</span></div>
+          <div class="key-term"><span class="key-term-word">Hippocampus</span><span class="key-term-def">Critical for contextual fear memory — remembering WHERE and WHEN fear was experienced. Works with the amygdala to form emotional memories.</span></div>
+          <div class="key-term"><span class="key-term-word">Prefrontal Cortex</span><span class="key-term-def">Inhibits amygdala activity via vmPFC (extinction of fear). Hypoactive PFC + hyperactive amygdala is characteristic of PTSD and anxiety disorders.</span></div>
+          <div class="key-term"><span class="key-term-word">Cingulate Cortex</span><span class="key-term-def">Anterior ACC: conflict detection, pain unpleasantness, emotional processing. Posterior: visuospatial and memory functions.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">The Stress Response</h3>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-body"><h5>Perception of Stressor</h5><p>Prefrontal cortex and amygdala appraise the situation as threatening.</p></div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-body"><h5>Immediate Sympathetic Response</h5><p>Norepinephrine released from sympathetic nerve terminals; adrenal medulla releases epinephrine and NE → increased HR, BP, blood glucose, dilated pupils.</p></div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-body"><h5>HPA Axis Activation</h5><p>Hypothalamus releases CRH → pituitary ACTH → adrenal cortex releases cortisol.</p></div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-body"><h5>Cortisol Effects</h5><p>Increases blood glucose (gluconeogenesis), suppresses immune function, enhances memory consolidation of emotional events.</p></div></div>
+          <div class="step-item"><div class="step-num">5</div><div class="step-body"><h5>Chronic Stress Consequences</h5><p>Sustained cortisol → hippocampal atrophy (memory impairment), immune dysregulation, cardiovascular disease, depression.</p></div></div>
+        </div>
+        <div class="highlight-box coral"><h5>Selye's General Adaptation Syndrome (GAS)</h5><strong>Alarm phase</strong>: immediate fight-or-flight. <strong>Resistance phase</strong>: body adapts, maintains elevated cortisol. <strong>Exhaustion phase</strong>: resources depleted, disease and breakdown occur.</div>
+      </div>
+      ${makeQuiz(10)}
+    `
+  },
+  {
+    id: 11,
+    title: "Physiology of Learning & Memory",
+    badge: "Unit 12",
+    color: "var(--accent)",
+    intro: "Learning involves relatively permanent changes in behavior due to experience. Memory is the retention of information over time. Both involve synaptic plasticity — changes in the strength of neural connections.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Types of Memory</h3>
+        <div class="card-grid">
+          <div class="card"><h4>Declarative (Explicit)</h4><p><strong>Episodic</strong>: personal events ("what happened"). <strong>Semantic</strong>: facts and knowledge. Both depend on the hippocampus and medial temporal lobe.</p></div>
+          <div class="card"><h4>Non-Declarative (Implicit)</h4><p><strong>Procedural</strong>: skills (striatum/cerebellum). <strong>Priming</strong>: facilitated processing. <strong>Conditioning</strong>: Pavlovian (amygdala) and instrumental (striatum).</p></div>
+          <div class="card"><h4>Working Memory</h4><p>Short-term, online memory used to hold and manipulate information. Depends heavily on the prefrontal cortex. Limited capacity (~7±2 items or 4 chunks).</p></div>
+          <div class="card"><h4>Long-Term Memory</h4><p>Consolidated from working memory during sleep (memory consolidation). Encoded in distributed cortical networks. Can last a lifetime.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">The Hippocampus & HM Case Study</h3>
+        <div class="highlight-box"><h5>Patient H.M. (Henry Molaison)</h5>Bilateral hippocampal removal (for epilepsy, 1953) caused severe anterograde amnesia — H.M. could not form new explicit memories, but retained old memories, procedural skills, and normal working memory. This revolutionized understanding of memory systems.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Synaptic Plasticity & LTP</h3>
+        <p class="prose"><strong>Long-Term Potentiation (LTP)</strong> is the leading cellular mechanism for learning and memory. Discovered by Bliss & Lømo (1973) in the hippocampus.</p>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-body"><h5>High-frequency stimulation</h5><p>Repeated activation of a synapse.</p></div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-body"><h5>NMDA receptor activation</h5><p>Glutamate binds NMDA receptor AND membrane is sufficiently depolarized → Mg²⁺ block removed → Ca²⁺ enters.</p></div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-body"><h5>Kinase cascade</h5><p>Ca²⁺ activates CaMKII, PKC → phosphorylation of AMPA receptors → more AMPA receptors inserted into membrane.</p></div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-body"><h5>Long-term changes</h5><p>Gene expression, new protein synthesis → structural changes (dendritic spine enlargement) → lasting synaptic strengthening.</p></div></div>
+        </div>
+        <div class="highlight-box green"><h5>Hebb's Rule</h5>"Neurons that fire together, wire together." — Synapses are strengthened when pre- and postsynaptic neurons are co-active. This is the conceptual basis for associative learning and LTP.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Stages of Memory Consolidation</h3>
+        <div class="pathway">
+          <span class="pathway-step">Encoding</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Short-term/Working Memory</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Synaptic consolidation (hours)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Systems consolidation (weeks–years)</span>
+          <span class="pathway-arrow">→</span>
+          <span class="pathway-step">Long-term cortical storage</span>
+        </div>
+      </div>
+      ${makeQuiz(11)}
+    `
+  },
+  {
+    id: 12,
+    title: "Sleep & Waking",
+    badge: "Unit 13",
+    color: "var(--accent2)",
+    intro: "Sleep is an active, organized biological state essential for brain function, memory consolidation, and health. Its stages are defined by EEG patterns, and its regulation involves both homeostatic and circadian processes.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Stages of Sleep</h3>
+        <table class="data-table">
+          <thead><tr><th>Stage</th><th>EEG Pattern</th><th>Features</th><th>% of Night</th></tr></thead>
+          <tbody>
+            <tr><td>Wake (relaxed)</td><td>Alpha waves (8–12 Hz)</td><td>Eyes closed; alpha rhythm prominent</td><td>—</td></tr>
+            <tr><td>NREM Stage 1 (N1)</td><td>Theta waves (4–8 Hz)</td><td>Transition to sleep; hypnic jerks; easy to wake</td><td>~5%</td></tr>
+            <tr><td>NREM Stage 2 (N2)</td><td>Theta + K-complexes + Sleep spindles</td><td>True sleep; memory consolidation</td><td>~45%</td></tr>
+            <tr><td>NREM Stage 3 (N3)</td><td>Delta waves (<4 Hz, high amplitude)</td><td>Slow-wave sleep (SWS); deepest sleep; growth hormone release; most restorative</td><td>~25%</td></tr>
+            <tr><td>REM Sleep</td><td>Low-amplitude, mixed frequency (like wake)</td><td>Rapid eye movements; vivid dreaming; muscle atonia (brainstem inhibition); memory consolidation for emotional/procedural memories</td><td>~25%</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box"><h5>Sleep Cycle</h5>A complete sleep cycle takes ~90 minutes. Early in the night: more deep NREM (N3). Later in night: more REM. Adults typically complete 4–6 cycles per night.</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Regulation of Sleep</h3>
+        <div class="two-col">
+          <div class="highlight-box gold"><h5>Homeostatic Process (Process S)</h5>Sleep pressure accumulates during waking (driven by adenosine buildup in basal forebrain). Caffeine blocks adenosine receptors, temporarily reducing sleepiness.</div>
+          <div class="highlight-box green"><h5>Circadian Process (Process C)</h5>Internal ~24-hour clock driven by the suprachiasmatic nucleus (SCN) of the hypothalamus. Light input via retinohypothalamic tract resets the clock daily.</div>
+        </div>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">SCN (Suprachiasmatic Nucleus)</span><span class="key-term-def">Master circadian pacemaker. Contains clock genes (CLOCK, BMAL1, PER, CRY) that form a molecular feedback loop with ~24-hour period. Directly receives light input from melanopsin-containing retinal ganglion cells.</span></div>
+          <div class="key-term"><span class="key-term-word">Flip-Flop Switch</span><span class="key-term-def">The sleep-wake switch involves mutual inhibition between sleep-promoting neurons (VLPO → inhibits arousal systems) and wake-promoting neurons (LC/Raphe/TMN/LH → inhibit VLPO). Orexin/Hypocretin stabilizes waking side.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Sleep Disorders</h3>
+        <div class="card-grid">
+          <div class="card"><h4>Insomnia</h4><p>Difficulty initiating or maintaining sleep. Most common sleep disorder. Causes: hyperarousal, poor sleep hygiene, anxiety, medications. CBT-I is first-line treatment.</p></div>
+          <div class="card"><h4>Narcolepsy</h4><p>Excessive daytime sleepiness + sudden muscle weakness (cataplexy). Caused by loss of orexin/hypocretin neurons in lateral hypothalamus. Often autoimmune.</p></div>
+          <div class="card"><h4>Sleep Apnea</h4><p>Repeated upper airway obstruction during sleep → oxygen desaturation → arousal. Associated with obesity, cardiovascular risk. Treated with CPAP.</p></div>
+          <div class="card"><h4>REM Sleep Behavior Disorder</h4><p>Loss of normal REM muscle atonia → physically acting out dreams. Often prodrome of Parkinson's disease or Lewy body dementia.</p></div>
+          <div class="card"><h4>Sleepwalking (Somnambulism)</h4><p>Occurs during NREM Stage 3. Complex behaviors while asleep; person not conscious. More common in children.</p></div>
+          <div class="card"><h4>Fatal Familial Insomnia</h4><p>Rare prion disease causing progressive insomnia, autonomic dysfunction, and death. Mutant prion protein destroys thalamic nuclei critical for sleep.</p></div>
+        </div>
+      </div>
+      ${makeQuiz(12)}
+    `
+  },
+  {
+    id: 13,
+    title: "Neuropsychological Assessment",
+    badge: "Unit 14",
+    color: "var(--accent3)",
+    intro: "Neuropsychological assessment uses standardized tests to evaluate cognitive and behavioral functioning — identifying brain damage, disease, or dysfunction and guiding rehabilitation.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Goals of Assessment</h3>
+        <div class="card-grid">
+          <div class="card"><div class="card-icon">🔍</div><h4>Diagnosis</h4><p>Identify the presence, nature, and severity of neurological or psychiatric conditions affecting cognition and behavior.</p></div>
+          <div class="card"><div class="card-icon">🗺️</div><h4>Localization</h4><p>Determine which brain regions are affected, aiding in surgical planning, lesion characterization, and understanding functional deficits.</p></div>
+          <div class="card"><div class="card-icon">📈</div><h4>Rehabilitation</h4><p>Establish cognitive baselines, track recovery, and guide targeted intervention plans for TBI, stroke, dementia, or epilepsy.</p></div>
+          <div class="card"><div class="card-icon">🧾</div><h4>Legal/Forensic</h4><p>Assess competency, disability claims, and the impact of injury on cognitive and occupational functioning.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Cognitive Domains Assessed</h3>
+        <table class="data-table">
+          <thead><tr><th>Domain</th><th>What is Measured</th><th>Example Tests</th></tr></thead>
+          <tbody>
+            <tr><td>Attention</td><td>Sustained, selective, divided attention; processing speed</td><td>Trail Making Test A, CPT, PASAT</td></tr>
+            <tr><td>Memory</td><td>Verbal/visual learning, recall, recognition, working memory</td><td>WMS-IV, CVLT, Rey AVLT</td></tr>
+            <tr><td>Language</td><td>Naming, fluency, comprehension, repetition</td><td>Boston Naming Test, FAS fluency</td></tr>
+            <tr><td>Executive Function</td><td>Planning, inhibition, cognitive flexibility, abstract reasoning</td><td>Trail Making B, WCST, Stroop, Tower of London</td></tr>
+            <tr><td>Visuospatial</td><td>Construction, spatial reasoning, visual perception</td><td>Rey-Osterrieth Complex Figure, Block Design</td></tr>
+            <tr><td>Intelligence</td><td>General cognitive ability (IQ)</td><td>WAIS-IV, WISC-V</td></tr>
+            <tr><td>Psychomotor</td><td>Fine motor speed, coordination</td><td>Grooved Pegboard, Grip Strength</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Classic Neuropsychological Syndromes</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Broca's Aphasia</span><span class="key-term-def">Non-fluent, effortful speech with intact comprehension. Left inferior frontal lobe damage. Patient knows what they want to say but cannot produce it.</span></div>
+          <div class="key-term"><span class="key-term-word">Wernicke's Aphasia</span><span class="key-term-def">Fluent but meaningless speech (word salad); poor comprehension. Left superior temporal lobe damage. Patient unaware of errors.</span></div>
+          <div class="key-term"><span class="key-term-word">Neglect Syndrome</span><span class="key-term-def">Failure to attend to stimuli on the contralesional side (usually left, after right parietal damage). Not due to blindness — a disorder of spatial attention.</span></div>
+          <div class="key-term"><span class="key-term-word">Prosopagnosia</span><span class="key-term-def">Inability to recognize familiar faces despite intact visual perception. Bilateral damage to fusiform face area (FFA) in temporal lobe.</span></div>
+          <div class="key-term"><span class="key-term-word">Anterograde Amnesia</span><span class="key-term-def">Inability to form new memories after damage (e.g., hippocampal lesions). Old memories preserved; deficit in new declarative learning.</span></div>
+          <div class="key-term"><span class="key-term-word">Frontal Lobe Syndrome</span><span class="key-term-def">Personality change, disinhibition, impaired planning, poor impulse control after PFC damage. Classic case: Phineas Gage (1848) — railroad tamping iron destroyed frontal lobe.</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Assessment Batteries</h3>
+        <div class="highlight-box"><h5>Halstead-Reitan Battery</h5>One of the most widely used comprehensive batteries. Includes Category Test (concept formation), Tactual Performance Test, Seashore Rhythm Test, and others. Validated for identifying organic brain damage.</div>
+        <div class="highlight-box green"><h5>Luria-Nebraska Battery</h5>Based on Luria's theoretical framework. Assesses 14 domains including motor, acoustic-motor, writing, reading, arithmetic, memory, and intellectual processes. Sensitive to lateralized brain damage.</div>
+        <div class="highlight-box gold"><h5>Boston Process Approach</h5>Qualitative approach — examines HOW a patient performs a task (errors, strategies) not just their score. Focuses on individual patterns of strengths and weaknesses rather than normative comparison alone.</div>
+      </div>
+      ${makeQuiz(13)}
+    `
+  },
+  {
+    id: 14,
+    title: "Lateralization & Split-Brain",
+    badge: "Unit 15",
+    color: "var(--accent)",
+    intro: "The two cerebral hemispheres are anatomically similar but functionally specialized. The split-brain studies by Sperry and Gazzaniga revolutionized understanding of hemispheric specialization.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Hemispheric Specialization</h3>
+        <div class="two-col">
+          <div class="highlight-box"><h5>Left Hemisphere</h5>Dominant for language (in ~95% of right-handers), analytical processing, sequential processing, speech production (Broca's), comprehension (Wernicke's), reading, and writing. Controls right side of body.</div>
+          <div class="highlight-box green"><h5>Right Hemisphere</h5>Dominant for visuospatial processing, holistic pattern recognition, face recognition, music perception (melody), attention (especially to left visual field), emotional prosody of speech. Controls left side of body.</div>
+        </div>
+        <div class="highlight-box gold"><h5>Important Caveat</h5>Lateralization is relative and probabilistic — not absolute. Both hemispheres contribute to most functions. Significant individual variation exists, especially in left-handers and females (who may show less strong lateralization).</div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Split-Brain Research</h3>
+        <p class="prose">Roger Sperry and Michael Gazzaniga studied patients who had undergone <strong>corpus callosotomy</strong> (severing of the corpus callosum) to treat severe epilepsy. These "split-brain" patients revealed that the two hemispheres can process information independently.</p>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-body"><h5>Tachistoscopic Presentation</h5><p>Images flashed to only one visual field are processed only by the contralateral hemisphere (because each visual hemifield projects to the opposite hemisphere, and the corpus callosum is cut).</p></div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-body"><h5>Key Finding: Two Minds?</h5><p>A word shown to the left visual field (right hemisphere) cannot be spoken (left hemisphere lacks info), but the left hand can select the corresponding object by touch. Two hemispheres have independent knowledge.</p></div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-body"><h5>Left Hemisphere Interpreter</h5><p>The left hemisphere confabulates explanations for right-hemisphere-controlled behaviors — it acts as an "interpreter" constructing plausible (but incorrect) narratives.</p></div></div>
+        </div>
+      </div>
+      ${makeQuiz(14)}
+    `
+  },
+  {
+    id: 15,
+    title: "Psychopharmacology & Drug Effects",
+    badge: "Unit 16",
+    color: "var(--gold)",
+    intro: "Psychopharmacology studies how drugs alter brain chemistry and behavior. Understanding drug mechanisms illuminates neurotransmitter systems and informs treatment of psychological disorders.",
+    content: `
+      <div class="section">
+        <h3 class="section-title">Basic Pharmacological Concepts</h3>
+        <div class="key-terms">
+          <div class="key-term"><span class="key-term-word">Agonist</span><span class="key-term-def">Drug that mimics or enhances a neurotransmitter's action. Can act at receptor (direct agonist) or increase NT release/synthesis (indirect).</span></div>
+          <div class="key-term"><span class="key-term-word">Antagonist</span><span class="key-term-def">Drug that blocks a receptor, preventing the neurotransmitter from binding. Reduces or eliminates NT's effect.</span></div>
+          <div class="key-term"><span class="key-term-word">Dose-Response Curve</span><span class="key-term-def">Relationship between drug dose and effect. Characterized by ED50 (effective dose for 50%), LD50 (lethal dose for 50%), and therapeutic index (LD50/ED50).</span></div>
+          <div class="key-term"><span class="key-term-word">Tolerance</span><span class="key-term-def">Reduced response to a drug with repeated use — requires higher doses for same effect. Mechanisms: receptor downregulation, metabolic tolerance.</span></div>
+          <div class="key-term"><span class="key-term-word">Dependence & Withdrawal</span><span class="key-term-def">Physical dependence: body adapts so drug is needed for normal function; removal causes withdrawal symptoms (often opposite to drug effect).</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Major Drug Classes & Mechanisms</h3>
+        <table class="data-table">
+          <thead><tr><th>Drug Class</th><th>Mechanism</th><th>Effects</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Benzodiazepines</td><td>GABA-A agonist (allosteric)</td><td>Anxiolytic, sedative, anticonvulsant, muscle relaxant</td><td>Diazepam, lorazepam</td></tr>
+            <tr><td>SSRIs</td><td>Block serotonin reuptake transporter</td><td>Antidepressant, anxiolytic</td><td>Fluoxetine (Prozac), sertraline</td></tr>
+            <tr><td>Antipsychotics</td><td>D2 receptor antagonists</td><td>Reduce positive symptoms of schizophrenia</td><td>Haloperidol, clozapine</td></tr>
+            <tr><td>Opioids</td><td>Mu-opioid receptor agonists</td><td>Analgesia, euphoria, respiratory depression</td><td>Morphine, heroin, oxycodone</td></tr>
+            <tr><td>Stimulants</td><td>Block/reverse DA & NE transporters</td><td>Increased alertness, euphoria, cardiovascular effects</td><td>Cocaine, amphetamine, MDMA</td></tr>
+            <tr><td>Cannabis</td><td>CB1 receptor agonist (endocannabinoid)</td><td>Euphoria, altered perception, memory impairment, analgesic</td><td>THC (from Cannabis sativa)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="section">
+        <h3 class="section-title">Addiction & Reward</h3>
+        <div class="highlight-box"><h5>Mesolimbic Dopamine System</h5>VTA (ventral tegmental area) → Nucleus Accumbens (NAc) → Prefrontal Cortex. The "reward pathway." Virtually all addictive drugs increase dopamine in the NAc, either directly or indirectly.</div>
+        <div class="highlight-box coral"><h5>Incentive Salience Theory</h5>Berridge: Dopamine mediates "wanting" (motivational salience) rather than "liking" (hedonic pleasure). Addiction = escalating "wanting" without increased "liking" — compulsive drug-seeking despite negative consequences.</div>
+      </div>
+      ${makeQuiz(15)}
+    `
+  }
+];
+
+const QUIZZES = [
+  // Unit 0
+  [{ q: "Who proposed that the brain is the seat of intelligence?", opts: ["Aristotle","Hippocrates","Descartes","Galen"], ans: 1, exp: "Hippocrates (~400 BCE) correctly identified the brain as the seat of intelligence, sensation, and emotion." },
+   { q: "Broca's area is located in the:", opts: ["Right temporal lobe","Left parietal lobe","Left frontal lobe","Occipital lobe"], ans: 2, exp: "Broca's area (BA 44/45) is in the left inferior frontal gyrus and is critical for speech production." }],
+  // Unit 1
+  [{ q: "Which neuroimaging method has the BEST temporal resolution?", opts: ["fMRI","PET","EEG","CT"], ans: 2, exp: "EEG records electrical activity at the scalp in milliseconds, giving it the best temporal resolution among common methods." },
+   { q: "Optogenetics allows researchers to:", opts: ["Record all neurons simultaneously","Control specific neurons with light","Image the whole brain at once","Map gene expression"], ans: 1, exp: "Optogenetics uses light-sensitive proteins (opsins) inserted into specific neurons, allowing their precise activation or inhibition with light." }],
+  // Unit 2
+  [{ q: "The resting membrane potential is approximately:", opts: ["0 mV","-70 mV","+40 mV","-90 mV"], ans: 1, exp: "The typical resting membrane potential of a neuron is about −70 mV, maintained by the Na⁺/K⁺ pump and selective membrane permeability." },
+   { q: "Which neurotransmitter is primarily associated with the reward system?", opts: ["Serotonin","GABA","Dopamine","Acetylcholine"], ans: 2, exp: "Dopamine released from the VTA to the nucleus accumbens is the primary neurotransmitter mediating reward and motivation." }],
+  // Unit 3
+  [{ q: "Which division of the autonomic system is active during 'fight or flight'?", opts: ["Parasympathetic","Enteric","Sympathetic","Somatic"], ans: 2, exp: "The sympathetic division mobilizes the body for fight or flight: increased heart rate, dilated pupils, and epinephrine release." },
+   { q: "The thalamus is sometimes called the 'gateway to the cortex' because:", opts: ["It produces all hormones","It relays almost all sensory info to cortex (except smell)","It is the largest brain structure","It generates all EEG rhythms"], ans: 1, exp: "The thalamus relays sensory information from the body to the cortex, with specific nuclei for each modality. Olfaction is the exception — it bypasses the thalamus." }],
+  // Unit 4
+  [{ q: "Damage to Wernicke's area typically produces:", opts: ["Non-fluent, effortful speech","Fluent but meaningless speech","Complete mutism","Only writing deficits"], ans: 1, exp: "Wernicke's aphasia: fluent, 'word salad' speech with poor comprehension. The patient speaks easily but the output is meaningless." },
+   { q: "The primary somatosensory cortex is located in the:", opts: ["Precentral gyrus","Postcentral gyrus","Superior temporal gyrus","Calcarine sulcus"], ans: 1, exp: "The primary somatosensory cortex (S1) is in the postcentral gyrus of the parietal lobe (Brodmann areas 3, 1, 2)." }],
+  // Unit 5
+  [{ q: "Which receptors keep firing as long as a stimulus persists?", opts: ["Phasic (rapidly adapting)","Tonic (slowly adapting)","Nociceptors only","Photoreceptors only"], ans: 1, exp: "Tonic (slowly adapting) receptors continue firing throughout sustained stimulation — useful for monitoring ongoing conditions." },
+   { q: "Negative feedback in homeostasis means:", opts: ["The output removes the set point","The output amplifies the stimulus","The output reduces the original stimulus","There is no feedback"], ans: 2, exp: "Negative feedback: the system's output feeds back to reduce the original stimulus, maintaining a stable set point (e.g., temperature regulation)." }],
+  // Unit 6
+  [{ q: "The basilar membrane is organized so that high frequencies are detected at the:", opts: ["Apex (tip)","Base (near oval window)","Middle","Equally throughout"], ans: 1, exp: "The basilar membrane is tonotopically organized: high frequencies near the base (oval window), low frequencies at the apex. This map is preserved throughout the auditory pathway." },
+   { q: "Olfaction is unique among senses because it:", opts: ["Uses no receptors","Is processed in the cerebellum","Bypasses the thalamus and projects directly to cortex","Is entirely innate"], ans: 2, exp: "The olfactory system is the only sensory system that bypasses the thalamus and projects directly to the olfactory cortex, amygdala, and hippocampus." }],
+  // Unit 7
+  [{ q: "Leptin is secreted by:", opts: ["The pancreas","The hypothalamus","Adipose (fat) tissue","The stomach"], ans: 2, exp: "Leptin is a hormone secreted by adipose tissue that signals fat stores to the hypothalamus, reducing appetite via inhibition of AgRP/NPY neurons." },
+   { q: "ADH (vasopressin) causes:", opts: ["Increased urine output","Water retention (reabsorption)","Increased blood pressure only","Sodium excretion"], ans: 1, exp: "ADH causes water reabsorption in the renal collecting ducts, reducing urine output and restoring blood volume and osmolarity." }],
+  // Unit 8
+  [{ q: "Heritability (h²) tells us:", opts: ["How genetic an individual's trait is","The proportion of population variance due to genes","That genes fully determine traits","The exact genes involved"], ans: 1, exp: "Heritability estimates the proportion of phenotypic variance in a population attributable to genetic variance. It does not apply to individuals." },
+   { q: "DNA methylation typically:", opts: ["Activates gene expression","Silences gene expression","Increases mRNA production","Has no effect on expression"], ans: 1, exp: "DNA methylation (adding methyl groups to cytosines) typically silences gene expression, an important epigenetic mechanism influenced by experience." }],
+  // Unit 9
+  [{ q: "Lesions to the ventromedial hypothalamus (VMH) typically cause:", opts: ["Starvation","Obesity (hyperphagia)","Increased thirst","Aggressive behavior"], ans: 1, exp: "VMH lesions produce hyperphagia (overeating) and obesity. The VMH was historically called the 'satiety center' — its destruction removes satiety signals." },
+   { q: "Which hormone rises before meals to signal hunger?", opts: ["Leptin","Insulin","Ghrelin","Cortisol"], ans: 2, exp: "Ghrelin, often called the 'hunger hormone,' is secreted by the stomach before meals and rises when hungry to stimulate appetite." }],
+  // Unit 10
+  [{ q: "The James-Lange theory of emotion states that:", opts: ["Emotion and arousal occur simultaneously","We feel emotions BECAUSE we perceive our bodily reactions","Cognitive appraisal determines emotion","The thalamus sends signals to body and cortex simultaneously"], ans: 1, exp: "The James-Lange theory proposes that emotions arise from our perception of physiological changes — 'we are afraid because we tremble.'" },
+   { q: "Which brain structure is most central to fear conditioning?", opts: ["Cerebellum","Hippocampus","Amygdala","Prefrontal Cortex"], ans: 2, exp: "The amygdala (particularly its basolateral and central nuclei) is critical for fear acquisition, storage, and expression." }],
+  // Unit 11
+  [{ q: "LTP involves which receptor as the 'coincidence detector'?", opts: ["AMPA","GABA-B","NMDA","Muscarinic"], ans: 2, exp: "The NMDA receptor acts as a coincidence detector — it requires both glutamate binding AND membrane depolarization to open (removing the Mg²⁺ block), making it central to LTP induction." },
+   { q: "Patient H.M. taught us that the hippocampus is critical for:", opts: ["Procedural memory","Emotional responses","Forming new explicit memories","Language"], ans: 2, exp: "H.M.'s bilateral hippocampal removal caused severe anterograde amnesia — he could not form new explicit (declarative) memories, showing the hippocampus is essential for this process." }],
+  // Unit 12
+  [{ q: "During which sleep stage is growth hormone primarily released?", opts: ["REM","NREM Stage 1","NREM Stage 3 (slow-wave sleep)","NREM Stage 2"], ans: 2, exp: "Growth hormone is released primarily during NREM Stage 3 (slow-wave/deep sleep), which also features delta waves and is the most physically restorative stage." },
+   { q: "Narcolepsy is caused by loss of which neurons?", opts: ["Serotonin neurons in raphe nuclei","Dopamine neurons in VTA","Orexin/hypocretin neurons in lateral hypothalamus","GABA neurons in VLPO"], ans: 2, exp: "Narcolepsy results from autoimmune destruction of orexin (hypocretin)-producing neurons in the lateral hypothalamus, destabilizing the sleep-wake switch." }],
+  // Unit 13
+  [{ q: "The Trail Making Test Part B primarily assesses:", opts: ["Visual acuity","Motor speed only","Executive function (cognitive flexibility)","Short-term memory"], ans: 2, exp: "Trail Making Test B requires alternating between numbers and letters, measuring cognitive flexibility and executive function (set-shifting)." },
+   { q: "Prosopagnosia is characterized by:", opts: ["Inability to see","Inability to recognize faces","Loss of language","Inability to recognize objects generally"], ans: 1, exp: "Prosopagnosia is a specific inability to recognize familiar faces, typically caused by damage to the fusiform face area (FFA) in the temporal lobe." }],
+  // Unit 14
+  [{ q: "In split-brain patients, which hemisphere typically cannot verbalize what it sees?", opts: ["Left hemisphere","Right hemisphere","Both can verbalize","Neither can verbalize"], ans: 1, exp: "In split-brain patients, the right hemisphere cannot speak (the left has language production). Information shown only to the right hemisphere cannot be verbally reported." },
+   { q: "The corpus callosum's main function is:", opts: ["Generating sleep rhythms","Connecting the two cerebral hemispheres","Regulating hunger","Controlling eye movements"], ans: 1, exp: "The corpus callosum is the major white matter commissure connecting the two cerebral hemispheres, allowing them to share information." }],
+  // Unit 15
+  [{ q: "SSRIs treat depression by:", opts: ["Blocking dopamine receptors","Increasing serotonin reuptake","Blocking serotonin reuptake transporters","Activating GABA receptors"], ans: 2, exp: "SSRIs (Selective Serotonin Reuptake Inhibitors) block serotonin transporters, increasing the availability of serotonin in synapses." },
+   { q: "Virtually all addictive drugs increase dopamine in the:", opts: ["Prefrontal cortex only","Striatum only","Nucleus accumbens (mesolimbic pathway)","Cerebellum"], ans: 2, exp: "Addictive drugs — from cocaine to opioids to cannabis — all increase dopamine release in the nucleus accumbens of the mesolimbic (reward) pathway." }]
+];
+
+function makeQuiz(unitId) {
+  const qs = QUIZZES[unitId] || [];
+  let html = '<div class="section"><h3 class="section-title">Quick Check</h3>';
+  qs.forEach((q, qi) => {
+    html += `<div class="quiz-box" id="quiz-${unitId}-${qi}">
+      <div class="quiz-q">${qi + 1}. ${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o, oi) => `<button class="quiz-option" onclick="answerQuiz(${unitId},${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qf-${unitId}-${qi}"></div>
+    </div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function answerQuiz(unitId, qi, selected) {
+  const q = QUIZZES[unitId][qi];
+  const box = document.getElementById(`quiz-${unitId}-${qi}`);
+  const feedback = document.getElementById(`qf-${unitId}-${qi}`);
+  const opts = box.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    o.disabled = true;
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === selected) o.classList.add('wrong');
+  });
+  feedback.textContent = selected === q.ans
+    ? '✓ Correct! ' + q.exp
+    : '✗ ' + q.exp;
+  feedback.style.color = selected === q.ans ? 'var(--accent2)' : '#ff8080';
+}
+
+// Navigation
+let currentUnit = -1;
+const completed = new Set();
+
+function buildNav() {
+  const list = document.getElementById('nav-list');
+  list.innerHTML = '<div class="nav-section-label">Units</div>';
+  UNITS.forEach((u, i) => {
+    const div = document.createElement('div');
+    div.className = 'nav-item' + (completed.has(i) ? ' done' : '');
+    div.id = `nav-${i}`;
+    div.onclick = () => loadUnit(i);
+    div.innerHTML = `<span class="num">${i+1}</span> ${u.title}`;
+    list.appendChild(div);
+  });
+}
+
+function loadUnit(id) {
+  currentUnit = id;
+  const u = UNITS[id];
+  document.getElementById('welcome-screen').classList.add('hidden');
+  const uc = document.getElementById('unit-content');
+  uc.classList.remove('hidden');
+  document.getElementById('topbar-title').textContent = u.title;
+  uc.innerHTML = `
+    <div class="unit-hero fade-in">
+      <div class="dots-deco">
+        <span style="background:${u.color}"></span>
+        <span style="background:var(--accent2)"></span>
+        <span style="background:var(--accent3)"></span>
+      </div>
+      <div class="unit-badge" style="background: rgba(124,143,255,0.12); color: ${u.color}">${u.badge}</div>
+      <h2>${u.title}</h2>
+      <p>${u.intro}</p>
+      <div class="unit-meta">
+        <span>📖 <b>${u.badge}</b></span>
+        <span>❓ <b>${(QUIZZES[id]||[]).length} quiz questions</b></span>
+      </div>
+    </div>
+    <div class="fade-in">${u.content}</div>
+    <div class="divider"></div>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="markDone(${id})">✓ Mark as Complete</button>
+      <button class="btn" onclick="nextUnit()">Next Unit →</button>
+    </div>
+  `;
+  // Update active nav
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const nav = document.getElementById(`nav-${id}`);
+  if (nav) {
+    nav.classList.add('active');
+    nav.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  uc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function markDone(id) {
+  completed.add(id);
+  const nav = document.getElementById(`nav-${id}`);
+  if (nav) nav.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((completed.size / UNITS.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function nextUnit() {
+  const next = currentUnit < UNITS.length - 1 ? currentUnit + 1 : 0;
+  loadUnit(next);
+}
+
+function prevUnit() {
+  const prev = currentUnit > 0 ? currentUnit - 1 : UNITS.length - 1;
+  loadUnit(prev);
+}
+
+function searchNav(val) {
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+buildNav();
+</script>
+</body>
+</html>
